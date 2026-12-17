@@ -1,67 +1,61 @@
+const loginForm = document.getElementById("login-form");
 
-let loginForm = document.getElementById("login-form");
+function showModal(message) {
+    const modal = document.querySelector(".modal");
+    if (!modal) return;
 
-if (loginForm) {
-
-    loginForm.addEventListener("submit", function(event) {
-
-        event.preventDefault();
-
-        let username = document.getElementById("uname").value.trim();
-        let password = document.getElementById("pwd").value;
-
-        let modal = document.querySelector(".modal");
-        let modalMessage = modal.querySelector("p");
-
-        if (username === "") {
-            modalMessage.textContent = "Please enter your username.";
-            modal.style.display = "block";
-        }
-
-        else if (password === "") {
-            modalMessage.textContent = "Please enter your password.";
-            modal.style.display = "block";
-        }
-
-       else if (username === "admin" && password === "password123") {
-
-       modal.style.display = "none";
-
-       window.location.assign("./index.html");
-
-        }
-
-        else {
-
-            modalMessage.textContent = "Incorrect username or password.";
-            modal.style.display = "block";
-
-        }
-
-    });
-
+    const modalMessage = modal.querySelector("p");
+    if (modalMessage) {
+        modalMessage.textContent = message;
+    }
+    modal.style.display = "block";
 }
 
 function dismissModal() {
-
-    let modal = document.querySelector(".modal");
-
+    const modal = document.querySelector(".modal");
     if (modal) {
         modal.style.display = "none";
     }
+}
 
+if (loginForm) {
+    loginForm.addEventListener("submit", function (event) {
+        event.preventDefault();
+
+        const unameInput = document.getElementById("uname");
+        const pwdInput = document.getElementById("pwd");
+
+        const username = unameInput ? unameInput.value.trim() : "";
+        const password = pwdInput ? pwdInput.value : "";
+
+        if (username === "") {
+            showModal("Please enter your username.");
+            return;
+        }
+
+        if (password === "") {
+            showModal("Please enter your password.");
+            return;
+        }
+
+        // Demo-only check: replace with a backend/API request in production
+        if (username === "admin" && password === "password123") {
+            dismissModal();
+            window.location.assign("./index.html");
+            return;
+        }
+
+        showModal("Incorrect username or password.");
+    });
 }
 
 function toggleNav() {
-
-    let sidebar = document.querySelector(".nav-sidebar");
-    let toggleButton = document.querySelector(".btn-toggle-nav");
+    const sidebar = document.querySelector(".nav-sidebar");
+    const toggleButton = document.querySelector(".btn-toggle-nav");
 
     if (sidebar && toggleButton) {
-
-        sidebar.classList.toggle("active");
-        toggleButton.classList.toggle("active");
-
+        const isOpen = sidebar.classList.toggle("active");
+        toggleButton.classList.toggle("active", isOpen);
+        toggleButton.setAttribute("aria-expanded", String(isOpen));
     }
-
 }
